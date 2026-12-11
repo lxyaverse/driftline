@@ -172,7 +172,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 def cmd_status(args: argparse.Namespace) -> int:
     """Report what is in the warehouse right now."""
-    from .ingest.warehouse import read_manifest, table_counts
+    from .ingest.manifest import read_manifest, table_counts
 
     settings = get_settings()
     payload: dict[str, object] = {

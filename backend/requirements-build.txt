@@ -1,0 +1,4 @@
+# Needed only to build the warehouse, never by the running API.
+pyarrow>=16
+zstandard>=0.22
+scikit-learn>=1.5

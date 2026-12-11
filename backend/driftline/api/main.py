@@ -33,7 +33,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from ..config import configure_logging, get_settings
-from ..ingest.warehouse import read_manifest, table_counts
+from ..ingest.manifest import read_manifest, table_counts
 from .routers import draft, fearless, health, reliability, series, teams
 
 LOGGER = logging.getLogger("driftline.api")

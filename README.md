@@ -80,6 +80,14 @@ driftline serve        # http://127.0.0.1:8000
 Open <http://127.0.0.1:8000>. The API and the built interface are served by the
 same process, so there is one command and one port.
 
+### Deploying on Vercel
+
+The root `vercel.json` configures separate `backend` (FastAPI) and `frontend`
+(Vite) services. The frontend is routed at `/`, and `/api` plus `/api/*` are
+routed to the backend. The backend build command creates the synthetic
+warehouse used by the API; no service binding is needed because the browser
+calls the public, same-origin `/api` routes.
+
 ### Running against the real GRID dataset
 
 ```bash
