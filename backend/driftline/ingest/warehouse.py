@@ -252,7 +252,12 @@ def _register(settings: Settings, parquet_dir: Path, meta_dir: Path | None) -> N
     with duckdb.connect(str(settings.db_path)) as con:
         for name in TABLES:
             path = (parquet_dir / f"{name}.parquet").as_posix()
-            con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT * FROM read_parquet('{path}')")
+            # Materialise as a table, not a view: a view would hard-code this
+            # absolute build-time path, which does not exist once the database
+            # is moved (for example, Vercel builds in /vercel/path0 but serves
+            # from /var/task). The data is small, so copying it in is cheap.
+            con.execute(f"DROP VIEW IF EXISTS {name}")
+            con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM read_parquet('{path}')")
 
         _register_meta(con, meta_dir)
         con.execute("CHECKPOINT")
