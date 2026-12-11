@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Data guard. The GRID dataset is proprietary and must never be committed.
+# See DATA_POLICY.md.
+# ---------------------------------------------------------------------------
+warehouse/
+data/
+*.jsonl
+*.jsonl.zst
+*.zst
+*.parquet
+*.duckdb
+*.duckdb.wal
+stl-hackathon-*-grid-starter/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+.vite/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# OS / editor noise
+.DS_Store
+*.swp
+
+# JetBrains: the hackathon encourages committing these, so they are NOT ignored.
+# .idea/
+# .junie/
+# .air/

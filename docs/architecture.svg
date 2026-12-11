@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1120" width="1480" height="1120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4e6176"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#32d3e8"/>
+    </marker>
+    <style>
+      .band { font-size:11px; letter-spacing:.15em; fill:#5d6b80; font-weight:700; }
+      .ttl  { font-size:14px; font-weight:650; fill:#e6ebf4; }
+      .sub  { font-size:11px; fill:#93a0b4; }
+      .mono { font-family: ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace; font-size:10px; fill:#7f8da2; }
+      .edge { stroke:#4e6176; stroke-width:1.6; fill:none; marker-end:url(#a); }
+      .edgeC{ stroke:#32d3e8; stroke-width:1.8; fill:none; marker-end:url(#ac); }
+      .elab { font-size:9.5px; fill:#6f7e93; font-family: ui-monospace,monospace; }
+      .box  { fill:#141b25; stroke:#26323f; stroke-width:1.2; rx:9; }
+      .boxA { fill:#121d22; stroke:#1e5660; stroke-width:1.4; rx:9; }
+      .boxS { fill:#1b1708; stroke:#5d4c17; stroke-width:1.4; rx:9; }
+    </style>
+  </defs>
+  <rect width="1480" height="1120" fill="#0a0d12"/>
+
+  <text x="40" y="44" class="ttl" font-size="19">Driftline</text>
+  <text x="136" y="44" class="sub" font-size="12.5">change-aware League of Legends macro scouting and Fearless draft management</text>
+
+  <rect x="20" y="60" width="1440" height="1040" rx="14" fill="none" stroke="#2c3a4c" stroke-width="1.4" stroke-dasharray="7 6"/>
+  <text x="40" y="84" class="band">YOUR MACHINE · THE GRID DATASET AND EVERYTHING DERIVED FROM IT STAYS HERE</text>
+
+  <!-- ============ ROW 1 ============ -->
+  <text x="40" y="116" class="band">SOURCE</text>
+  <text x="396" y="116" class="band">INGESTION</text>
+  <text x="752" y="116" class="band">WAREHOUSE</text>
+  <text x="1108" y="116" class="band">PROVENANCE</text>
+
+  <rect class="box" x="40" y="128" width="300" height="92"/>
+  <text x="58" y="153" class="ttl">GRID starter dataset</text>
+  <text x="58" y="173" class="sub">745 LoL series · 1,741 games</text>
+  <text x="58" y="191" class="mono">events_{seriesId}_grid.jsonl.zst</text>
+  <text x="58" y="208" class="mono">$STL_DATA_DIR · proprietary</text>
+
+  <rect class="boxS" x="40" y="236" width="300" height="92"/>
+  <text x="58" y="261" class="ttl" fill="#f4d79b">Synthetic generator</text>
+  <text x="58" y="281" class="sub" fill="#c9b586">Same envelope format, invented teams</text>
+  <text x="58" y="299" class="mono" fill="#a8946a">ingest/synthetic.py · SYNTHETIC</text>
+  <text x="58" y="316" class="mono" fill="#a8946a">writes ground truth for validation</text>
+
+  <rect class="box" x="396" y="128" width="300" height="92"/>
+  <text x="414" y="153" class="ttl">Envelope reader</text>
+  <text x="414" y="173" class="sub">zstd stream, cumulative state</text>
+  <text x="414" y="191" class="mono">deep-merge deltas, undo "!" events</text>
+  <text x="414" y="208" class="mono">session restart resets state</text>
+
+  <rect class="box" x="396" y="236" width="300" height="92"/>
+  <text x="414" y="261" class="ttl">LoL extractor</text>
+  <text x="414" y="281" class="sub">draft · objectives · kills · sides</text>
+  <text x="414" y="299" class="mono">clock_source recorded per row</text>
+  <text x="414" y="316" class="mono">probe measures what a feed supports</text>
+
+  <rect class="box" x="752" y="128" width="300" height="92"/>
+  <text x="770" y="153" class="ttl">Parquet + DuckDB</text>
+  <text x="770" y="173" class="sub">series · games · draft · objectives · kills</text>
+  <text x="770" y="191" class="mono">zstd row groups, flat memory</text>
+  <text x="770" y="208" class="mono">gitignored, never committed</text>
+
+  <rect class="box" x="752" y="236" width="300" height="92"/>
+  <text x="770" y="261" class="ttl">Feature build</text>
+  <text x="770" y="281" class="sub">team_games · team_game_metrics</text>
+  <text x="770" y="299" class="mono">unsupported metrics withheld</text>
+  <text x="770" y="316" class="mono">causal: no feature sees the future</text>
+
+  <rect class="boxA" x="1108" y="128" width="300" height="200"/>
+  <text x="1126" y="153" class="ttl" fill="#8fe6f2">Manifest</text>
+  <text x="1126" y="175" class="sub">Written by every build, attached to</text>
+  <text x="1126" y="192" class="sub">every API response, rendered as a</text>
+  <text x="1126" y="209" class="sub">banner that cannot be dismissed.</text>
+  <text x="1126" y="236" class="mono" fill="#6fb9c4">source: GRID | SYNTHETIC</text>
+  <text x="1126" y="254" class="mono" fill="#6fb9c4">built_at · rows · series · disclaimer</text>
+  <text x="1126" y="284" class="sub" fill="#7fa8b2">A simulated number can never be</text>
+  <text x="1126" y="301" class="sub" fill="#7fa8b2">mistaken for a real one.</text>
+
+  <path class="edge" d="M340 170 L390 170"/>
+  <text x="346" y="164" class="elab">stream</text>
+  <path class="edge" d="M340 282 L368 282 L368 182 L390 182"/>
+  <path class="edge" d="M546 220 L546 230"/>
+  <path class="edge" d="M696 170 L746 170"/>
+  <text x="702" y="164" class="elab">rows</text>
+  <path class="edge" d="M696 282 L724 282 L724 198 L746 198"/>
+  <path class="edge" d="M902 220 L902 230"/>
+  <path class="edgeC" d="M1052 176 L1102 176"/>
+
+  <!-- ============ ROW 2 ============ -->
+  <text x="40" y="420" class="band">ANALYTICS</text>
+  <path class="edge" d="M902 328 L902 360 L190 360 L190 440"/>
+  <path class="edge" d="M902 360 L546 360 L546 440"/>
+  <path class="edge" d="M902 360 L902 440"/>
+  <path class="edge" d="M902 360 L1258 360 L1258 440"/>
+
+  <rect class="boxA" x="40" y="446" width="300" height="200"/>
+  <text x="58" y="472" class="ttl" fill="#8fe6f2">Change-point detection</text>
+  <text x="58" y="493" class="sub">Exact Bayesian multiple change-point</text>
+  <text x="58" y="510" class="sub">inference by dynamic programming.</text>
+  <text x="58" y="535" class="mono" fill="#6fb9c4">Beta-Binomial / Normal-Inverse-Gamma</text>
+  <text x="58" y="553" class="mono" fill="#6fb9c4">block likelihood in O(1)</text>
+  <text x="58" y="571" class="mono" fill="#6fb9c4">forward + backward sums give exact</text>
+  <text x="58" y="589" class="mono" fill="#6fb9c4">P(k regimes), P(boundary at game i)</text>
+  <text x="58" y="618" class="sub" fill="#7fa8b2">Measured: 1.2% false positives</text>
+
+  <rect class="boxA" x="396" y="446" width="300" height="200"/>
+  <text x="414" y="472" class="ttl" fill="#8fe6f2">Persistence backtest</text>
+  <text x="414" y="493" class="sub">Walk-forward replay of the season,</text>
+  <text x="414" y="510" class="sub">non-overlapping forward windows.</text>
+  <text x="414" y="535" class="mono" fill="#6fb9c4">train on a trailing 18 games</text>
+  <text x="414" y="553" class="mono" fill="#6fb9c4">predict the next 3</text>
+  <text x="414" y="571" class="mono" fill="#6fb9c4">against a causal league baseline</text>
+  <text x="414" y="589" class="mono" fill="#6fb9c4">skill score becomes a tier</text>
+  <text x="414" y="618" class="sub" fill="#7fa8b2">Every claim carries its receipt</text>
+
+  <rect class="box" x="752" y="446" width="300" height="200"/>
+  <text x="770" y="472" class="ttl">Fearless arc</text>
+  <text x="770" y="493" class="sub">How a series thins a champion pool,</text>
+  <text x="770" y="510" class="sub">and what the team does about it.</text>
+  <text x="770" y="535" class="mono">pick-frequency model per role</text>
+  <text x="770" y="553" class="mono">value remaining by game 1 to 5</text>
+  <text x="770" y="571" class="mono">G1-2 against G3+, two-proportion</text>
+  <text x="770" y="589" class="mono">split fixed ahead, never searched</text>
+  <text x="770" y="618" class="sub" fill="#7f8da2">Live remaining-pool view</text>
+
+  <rect class="box" x="1108" y="446" width="300" height="200"/>
+  <text x="1126" y="472" class="ttl">Draft model</text>
+  <text x="1126" y="493" class="sub">Calibrated logistic regression with</text>
+  <text x="1126" y="510" class="sub">Monte Carlo counterfactuals.</text>
+  <text x="1126" y="535" class="mono">class counts, Elo, champion strength</text>
+  <text x="1126" y="553" class="mono">chronological split, CV-chosen C</text>
+  <text x="1126" y="571" class="mono">common random numbers cut the</text>
+  <text x="1126" y="589" class="mono">error on each delta about 18-fold</text>
+  <text x="1126" y="618" class="sub" fill="#7f8da2">Reported against its own ceiling</text>
+
+  <!-- ============ ROW 3 ============ -->
+  <text x="40" y="700" class="band">API</text>
+  <path class="edge" d="M190 646 L190 672 L724 672 L724 718"/>
+  <path class="edge" d="M546 646 L546 672"/>
+  <path class="edge" d="M902 646 L902 672"/>
+  <path class="edge" d="M1258 646 L1258 672 L724 672"/>
+
+  <rect class="box" x="40" y="724" width="1368" height="118"/>
+  <text x="58" y="750" class="ttl">FastAPI on 127.0.0.1:8000 · results cached per warehouse build · provenance on every response</text>
+  <text x="58" y="780" class="mono">GET /api/radar</text>
+  <text x="58" y="798" class="sub">league-wide drift, ranked</text>
+  <text x="330" y="780" class="mono">GET /api/teams/{id}/drift</text>
+  <text x="330" y="798" class="sub">dossier and per-metric detail</text>
+  <text x="628" y="780" class="mono">GET /api/teams/{id}/compare</text>
+  <text x="628" y="798" class="sub">pre-specified window test</text>
+  <text x="926" y="780" class="mono">GET /api/teams/{id}/fearless</text>
+  <text x="926" y="798" class="sub">depletion and series arc</text>
+  <text x="1190" y="780" class="mono">POST /api/draft/recommend</text>
+  <text x="1190" y="798" class="sub">ranked pick and ban options</text>
+  <text x="58" y="826" class="mono">GET /api/reliability/metrics · /api/model · /api/validation — the analytics marking their own work</text>
+
+  <!-- ============ ROW 4 ============ -->
+  <text x="40" y="884" class="band">INTERFACE</text>
+  <path class="edge" d="M724 842 L724 902"/>
+
+  <rect class="box" x="40" y="908" width="1368" height="124"/>
+  <text x="58" y="934" class="ttl">React 18 + TypeScript + Vite · charts hand-built as SVG · 63 KB gzipped · served by the same process, no CDN</text>
+
+  <rect x="58" y="952" width="256" height="62" rx="7" fill="#101822" stroke="#2a3645"/>
+  <text x="72" y="975" class="ttl" font-size="12.5">Drift radar</text>
+  <text x="72" y="993" class="sub" font-size="10.5">what moved, ranked by</text>
+  <text x="72" y="1006" class="sub" font-size="10.5">confidence, size and recency</text>
+
+  <rect x="328" y="952" width="256" height="62" rx="7" fill="#101822" stroke="#2a3645"/>
+  <text x="342" y="975" class="ttl" font-size="12.5">Opponent dossier</text>
+  <text x="342" y="993" class="sub" font-size="10.5">regimes, receipts, review</text>
+  <text x="342" y="1006" class="sub" font-size="10.5">queue, hypothesis test</text>
+
+  <rect x="598" y="952" width="256" height="62" rx="7" fill="#101822" stroke="#2a3645"/>
+  <text x="612" y="975" class="ttl" font-size="12.5">Fearless arc</text>
+  <text x="612" y="993" class="sub" font-size="10.5">pool depletion by game,</text>
+  <text x="612" y="1006" class="sub" font-size="10.5">what changes from game 3</text>
+
+  <rect x="868" y="952" width="256" height="62" rx="7" fill="#101822" stroke="#2a3645"/>
+  <text x="882" y="975" class="ttl" font-size="12.5">Draft board</text>
+  <text x="882" y="993" class="sub" font-size="10.5">live Fearless lockout,</text>
+  <text x="882" y="1006" class="sub" font-size="10.5">options with pool cost</text>
+
+  <rect x="1138" y="952" width="256" height="62" rx="7" fill="#101822" stroke="#2a3645"/>
+  <text x="1152" y="975" class="ttl" font-size="12.5">Reliability</text>
+  <text x="1152" y="993" class="sub" font-size="10.5">what persists, calibration,</text>
+  <text x="1152" y="1006" class="sub" font-size="10.5">detector validation</text>
+
+  <text x="40" y="1072" class="sub" font-size="11">Code MIT. GRID data is proprietary: no record, extract or cache of it is in this repository, and the warehouse is gitignored. Aggregates only. See DATA_POLICY.md</text>
+  <text x="40" y="1092" class="sub" font-size="11">Development loop: a generator that writes down ground truth, analytics scored against it by driftline validate, and the interface driven and read back. See AI_SHOWCASE.md</text>
+</svg>
