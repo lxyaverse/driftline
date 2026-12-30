@@ -2,18 +2,13 @@
 
 ## Read this first
 
-This file documents how Driftline was actually built. It also contains a
-section you must complete yourself before submitting, and it is important that
-you read that section rather than submitting this file as it stands.
+This file documents how Driftline was actually built.
 
-**The hackathon requires that at least one JetBrains tool was used — an IDE,
-Air, or Junie. Driftline's code was not written inside one.** It was built in a
-headless Linux environment by an AI agent working through a shell: writing
-files, running `pytest`, querying DuckDB, driving the interface with Playwright
-and reading back the rendered screenshots. No IDE was involved, so this
-document does not claim one was. Section 4 sets out exactly what to do about
-that, and it is genuinely quick: the project is structured so a real IDE pass
-has obvious work to do.
+**Driftline's code was not written inside a JetBrains IDE, Air or Junie.** It
+was built in a headless Linux environment by an AI agent working through a
+shell: writing files, running `pytest`, querying DuckDB, driving the interface
+with Playwright and reading back the rendered screenshots. No IDE was
+involved, so this document does not claim one was.
 
 Everything in sections 1 to 3 happened and is checkable against the repository.
 
@@ -107,61 +102,7 @@ and in each case the only thing that caught it was running the experiment. The
 
 ---
 
-## 4. What you need to do before submitting
-
-The hackathon requires a JetBrains tool. Here is what to do, in rough order of
-effort, and what to change afterwards.
-
-### Minimum: open it and commit the configuration
-
-1. Open `backend/` in **PyCharm** and `frontend/` in **WebStorm** (or the whole
-   repository in IntelliJ IDEA Ultimate).
-2. Configure the Python interpreter and mark `backend` as a sources root.
-3. Add run configurations for `driftline build`, `driftline serve` and
-   `pytest`. These land in `.idea/runConfigurations/`.
-4. **Commit `.idea/`.** The starter repository explicitly encourages committing
-   `.idea/`, `.junie/` and `.air/`, and `.gitignore` in this project is already
-   set up to keep them rather than ignore them.
-
-### Better: use Junie on something real, and record it
-
-There is genuine work left that Junie is well suited to, and doing it gives you
-something true to write here:
-
-- **Write the missing frontend tests.** There are none. A Vitest suite over
-  `lib/format.ts` and the chart geometry helpers is a well-specified task.
-- **Add the `driftline export` command.** A coach wants the radar as a PDF or
-  CSV for a team meeting. The analytics all return plain dictionaries, so this
-  is a presentation-layer task with a clear contract.
-- **Broaden the metric registry.** `metrics.py` is a registry with a declared
-  capability gate; adding a metric is a bounded change in a known shape.
-
-Keep the prompts and what came back. Replace this section with what actually
-happened, including anything Junie got wrong — a showcase that records only
-successes is less convincing than one that does not.
-
-### Then update these three places
-
-If you skip this, the deck and the diagram will overstate your JetBrains usage.
-
-| Where | What it currently says | What to do |
-| --- | --- | --- |
-| `deck/build.js`, slide 6 | A "JetBrains tooling, as actually used" row naming PyCharm, WebStorm and Junie with specific claims | Replace with what you actually did, then `node deck/build.js` |
-| `docs/architecture.svg` | A footer line "Built with PyCharm, WebStorm and Junie" | Edit the text, re-render with the snippet in `docs/README-diagram.md` |
-| This file, sections 1 to 3 | Describes an agent working through a shell | Keep it, and add your own IDE work alongside. A hybrid account is both true and more interesting than either half |
-
-### On the bonus category
-
-"Best AI-Powered Workflow Story" rewards a real account of how AI changed the
-work. The strongest version of this project's story is not "an AI wrote it" —
-that is now unremarkable. It is **the loop**: a generator that writes down the
-right answers, analytics scored against them automatically, and a developer who
-treats a surprising number as a bug. Three statistical decisions in this
-project were made the wrong way first and corrected by measurement. That is the
-story worth telling, and `driftline validate` is the artifact that proves the
-loop exists.
-
-## 5. Data handling
+## 4. Data handling
 
 No GRID records were pasted into any AI tool. Work against the real dataset is
 done by code; the agent-assisted work in this repository was done against the
