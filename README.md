@@ -255,7 +255,7 @@ dismissed. See [DATA_POLICY.md](DATA_POLICY.md).
 | | |
 | --- | --- |
 | [METHODOLOGY.md](METHODOLOGY.md) | The statistics, what was measured, and what was tried and rejected |
-| [AI_SHOWCASE.md](AI_SHOWCASE.md) | How JetBrains tooling and AI agents were actually used |
+| [AI_SHOWCASE.md](AI_SHOWCASE.md) | How AI agents were actually used to build it |
 | [DATA_POLICY.md](DATA_POLICY.md) | Licensing, provenance and what never leaves the machine |
 | [docs/DEMO.md](docs/DEMO.md) | Three-minute demo script with speaking notes |
 | [deck/Driftline.pptx](deck/Driftline.pptx) | Twelve-slide pitch deck |

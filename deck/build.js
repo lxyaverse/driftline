@@ -587,7 +587,7 @@ pres.addSection({ title: "Evidence" });
     ["Radar", "Pyrewood's targeted bans: 25% to 83%, 100% confidence, held in 20 of 23 forward windows."],
     ["Regime chart", "The step and the dashed boundary. The review queue names the games either side of it."],
     ["Reliability", "First blood and grub majority come back as no signal. The tool says so."],
-    ["Draft board", "Game three of a real series: 20 champions already locked out, options ranked, pool cost priced."],
+    ["Draft board", "Game three of a synthetic series: 20 champions already locked out, options ranked, pool cost priced."],
   ];
   beats.forEach(([head, body], i) => {
     const y = 1.62 + i * 1.08;
@@ -675,7 +675,7 @@ pres.addSection({ title: "Closing" });
   );
 
   const links = [
-    ["Repository", "github.com/<your-handle>/driftline"],
+    ["Repository", "github.com/lxyaverse/driftline"],
     ["Run it", "driftline build && driftline serve"],
     ["Read the method", "METHODOLOGY.md · AI_SHOWCASE.md · DATA_POLICY.md"],
   ];
