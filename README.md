@@ -258,7 +258,6 @@ dismissed. See [DATA_POLICY.md](DATA_POLICY.md).
 | [AI_SHOWCASE.md](AI_SHOWCASE.md) | How JetBrains tooling and AI agents were actually used |
 | [DATA_POLICY.md](DATA_POLICY.md) | Licensing, provenance and what never leaves the machine |
 | [docs/DEMO.md](docs/DEMO.md) | Three-minute demo script with speaking notes |
-| [docs/SUBMISSION.md](docs/SUBMISSION.md) | Devpost submission copy |
 | [deck/Driftline.pptx](deck/Driftline.pptx) | Twelve-slide pitch deck |
 
 ## Licence
